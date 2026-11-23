@@ -284,6 +284,10 @@ var PACIENTES = {
               ocultarBiofeedback: ['glideDown'] },
   'cari':   { nombre: 'Cari', clave: 'soul',
               modulos: ['rutinaCari', 'vocales'],
+              ocultarBiofeedback: [] },
+  // Francisco: al entrar va directo a su plataforma gamificada (lectura y escritura)
+  'francisco': { nombre: 'Francisco', clave: 'minecraft',
+              modulos: [], directo: '../francisco/index.html',
               ocultarBiofeedback: [] }
   // 'ana':  { nombre: 'Ana', clave: 'abcd', modulos: ['respiracion', 'sesion'] },
 };
@@ -319,6 +323,7 @@ var MODULOS = {
 
   function entrar(id){
     var p = PACIENTES[id]; if(!p) return false;
+    if(p.directo){ try{ sessionStorage.setItem(SKEY, id); }catch(e){} location.replace(p.directo); return true; }
     actual = { id:id, nombre:p.nombre, modulos:p.modulos, ocultarBiofeedback:p.ocultarBiofeedback||[] };
     lista = p.modulos.filter(function(m){ return MODULOS[m]; });
     try{ sessionStorage.setItem(SKEY, id); }catch(e){}
