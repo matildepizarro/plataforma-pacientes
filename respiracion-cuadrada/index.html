@@ -410,6 +410,17 @@ html.cv-embed .stage-area{min-height:460px !important;}
   const tt = (key, fallback) => (window.CV_I18N ? window.CV_I18N.t(key) : (fallback ?? key));
 
   const basePresets = [{name:'Respiración 4-4-4-4', inhale:4, hold:4, exhale:4, wait:4, cycles:6, desc:'Inhala, retén, exhala, pausa'}];
+  /* Paquetes de ejercicios por paciente: ?pack=camila carga su pauta y guarda sus cambios aparte. */
+  const PACKS = {
+    camila: [
+      {name:'1. Respiración sin sonido', inhale:5, hold:5, exhale:5, wait:5, cycles:5, desc:'Sin sonido · 5 repeticiones, descansa · haz 3 series'},
+      {name:'2. Exhalación con /z/ continuo', inhale:5, hold:5, exhale:5, wait:5, cycles:5, desc:'Exhala con /z/ continuo · 5 repeticiones, descansa · haz 3 series'},
+      {name:'3. Exhalación con /z/ entrecortado', inhale:5, hold:5, exhale:5, wait:5, cycles:5, desc:'Exhala con /z/ entrecortado · 5 repeticiones, descansa · haz 3 series'}
+    ]
+  };
+  const PACK = (function(){ try{ const m=/[?&]pack=([a-z0-9_-]+)/i.exec(location.search); return m && PACKS[m[1].toLowerCase()] ? m[1].toLowerCase() : ''; }catch(e){ return ''; } })();
+  const PRESETS_KEY = PACK ? 'rf_presets_'+PACK : 'rf_presets';
+  const startPresets = () => (PACK ? PACKS[PACK] : basePresets).slice().map(p=>Object.assign({},p));
   let presets = [];
   let current = null;
   let intervalId = null;
@@ -490,10 +501,10 @@ html.cv-embed .stage-area{min-height:460px !important;}
   function stopMetronome(){ if(metronomeId){ clearInterval(metronomeId); metronomeId=null; } }
 
   function loadFromStorage(){
-    try{ const raw = localStorage.getItem('rf_presets'); presets = raw ? JSON.parse(raw) : basePresets.slice(); if(!presets.length) presets = basePresets.slice(); }
+    try{ const raw = localStorage.getItem(PRESETS_KEY); presets = raw ? JSON.parse(raw) : startPresets(); if(!presets.length) presets = startPresets(); }
     catch(e){ presets=[]; }
   }
-  function saveToStorage(){ localStorage.setItem('rf_presets', JSON.stringify(presets)); }
+  function saveToStorage(){ localStorage.setItem(PRESETS_KEY, JSON.stringify(presets)); }
 
   function renderPresetList(){
     presetList.innerHTML='';
