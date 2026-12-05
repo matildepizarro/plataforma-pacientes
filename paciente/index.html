@@ -288,6 +288,9 @@ var PACIENTES = {
   'camila': { nombre: 'Camila', clave: 'kglw',
               modulos: ['rutinaCamila'],
               ocultarBiofeedback: [] },
+  'alonso': { nombre: 'Alonso', clave: '1234',
+              modulos: ['rutinaAlonso'],
+              ocultarBiofeedback: [] },
   // Francisco: al entrar va directo a su plataforma gamificada (lectura y escritura)
   'francisco': { nombre: 'Francisco', clave: 'minecraft',
               modulos: [], directo: '../francisco/index.html',
@@ -301,6 +304,8 @@ var MODULOS = {
     partes:[{ titulo:'Rutina Semanal', guia:'rutina', url:'../rutina-semanal/index.html?embed=1' }] },
   rutinaCari: { ico:'📅', titulo:'Rutina Semanal',
     partes:[{ titulo:'Rutina Semanal', guia:'rutina', url:'../rutina-cari/index.html?embed=1' }] },
+  rutinaAlonso: { ico:'📅', titulo:'Rutina Semanal',
+    partes:[{ titulo:'Rutina Semanal', guia:'rutina', url:'../rutina-alonso/index.html?embed=1' }] },
   rutinaCamila: { ico:'📅', titulo:'Rutina Semanal',
     partes:[{ titulo:'Rutina Semanal', guia:'rutina', url:'../rutina-camila/index.html?embed=1' }] },
   vocales: { ico:'🎵', titulo:'Ejercicios vocales',
@@ -423,7 +428,7 @@ var MODULOS = {
     e.preventDefault();
     var id = $('user').value.trim().toLowerCase();
     var p = PACIENTES[id];
-    if(p && p.clave === $('pass').value){
+    if(p && String(p.clave).toLowerCase() === $('pass').value.trim().toLowerCase()){
       $('err').textContent = '';
       entrar(id);
     } else {
@@ -561,7 +566,7 @@ var MODULOS = {
     { sel:'#progressWrap', ico:'📈', titulo:function(){ return 'Tu progreso de hoy'; },
       texto:'Esta barra se va llenando a medida que completas tus ejercicios. Cada día parte de cero.' },
     { sel:'#steps', ico:'🗂️', titulo:function(){ return 'Tus ejercicios'; },
-      get texto(){ return 'Estos son los ejercicios de hoy, en orden. Toca uno para abrirlo. Cuando termines uno, aparece un ✓ verde.' + (actual && (actual.id==='cari' || actual.id==='camila') ? '' : ' Algunos ejercicios tienen pestañas, por ejemplo “Biofeedback” y “Rango Tonal”.'); } },
+      get texto(){ return 'Estos son los ejercicios de hoy, en orden. Toca uno para abrirlo. Cuando termines uno, aparece un ✓ verde.' + (actual && (actual.id==='cari' || actual.id==='camila' || actual.id==='alonso') ? '' : ' Algunos ejercicios tienen pestañas, por ejemplo “Biofeedback” y “Rango Tonal”.'); } },
     { sel:'#guidebar', ico:'💡', titulo:function(){ return '¿Cómo se hace?'; },
       texto:'En cada ejercicio toca este botón para ver las instrucciones paso a paso. Se abre sola la primera vez que entras a cada uno.' },
     { sel:'#frame', maxH:200, ico:'🎯', titulo:function(){ return 'Aquí haces el ejercicio'; },

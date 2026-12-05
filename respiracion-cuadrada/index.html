@@ -416,6 +416,11 @@ html.cv-embed .stage-area{min-height:460px !important;}
       {name:'1. Respiración sin sonido', inhale:5, hold:5, exhale:5, wait:5, cycles:5, desc:'Sin sonido · 5 repeticiones, descansa · haz 3 series'},
       {name:'2. Exhalación con /z/ continuo', inhale:5, hold:5, exhale:5, wait:5, cycles:5, desc:'Exhala con /z/ continuo · 5 repeticiones, descansa · haz 3 series'},
       {name:'3. Exhalación con /z/ entrecortado', inhale:5, hold:5, exhale:5, wait:5, cycles:5, desc:'Exhala con /z/ entrecortado · 5 repeticiones, descansa · haz 3 series'}
+    ],
+    alonso: [
+      {name:'1. Respiración sin sonido', inhale:5, hold:5, exhale:5, wait:5, cycles:5, desc:'Sin sonido · 5 repeticiones, descansa · haz 3 series'},
+      {name:'2. Exhalación con /z/ continuo', inhale:5, hold:5, exhale:5, wait:5, cycles:5, desc:'Exhala con /z/ continuo · 5 repeticiones, descansa · haz 3 series'},
+      {name:'3. Exhalación con /z/ entrecortado', inhale:5, hold:5, exhale:5, wait:5, cycles:5, desc:'Exhala con /z/ entrecortado · 5 repeticiones, descansa · haz 3 series'}
     ]
   };
   const PACK = (function(){ try{ const m=/[?&]pack=([a-z0-9_-]+)/i.exec(location.search); return m && PACKS[m[1].toLowerCase()] ? m[1].toLowerCase() : ''; }catch(e){ return ''; } })();
