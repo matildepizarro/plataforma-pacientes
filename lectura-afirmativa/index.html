@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3eff8">
+<title>Voz Afirmativa · Acompañamiento vocal</title>
+<link rel="icon" href="icon.svg"><link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><script>try{var t=localStorage.getItem("vat");if(t)document.documentElement.dataset.theme=t}catch(e){}</script><script>/*embed-paciente*/(function(){try{if(/[?&]embed=1/.test(location.search)){document.documentElement.classList.add('cv-embed');}}catch(e){}})();</script>
+<style>/*embed-paciente*/
+html.cv-embed .wrap{padding-top:10px !important;padding-bottom:30px !important;}
+html.cv-embed header{margin-bottom:14px !important;}
+html.cv-embed header h1{font-size:1.9rem !important;}
+</style>
+</head>
+<body><div class="wrap">
+<header><div class="logo" aria-hidden="true"></div><div><h1>Voz Afirmativa</h1><p>Práctica guiada de voz y lectura · acompañamiento vocal afirmativo para personas trans y de género diverso</p></div><button class="btn" id="theme" aria-label="Cambiar entre tema claro y oscuro" title="Tema claro / oscuro">◐</button></header>
+<div class="grid">
+<div class="col">
+ <div><div class="tabs" id="tabs"></div><p class="desc" id="desc"></p></div>
+ <div class="card stage">
+  <span class="tag hid" id="tag"></span>
+  <div id="reader"></div>
+  <div class="legend"><span><b class="ok">Subrayado liso</b> dentro de tu rango</span><span><b class="lo">Punteado</b> más grave</span><span><b class="hi">Rayado</b> más agudo</span></div>
+  <div class="chips" id="chips"></div>
+  <div class="row"><button class="btn pri" id="go">▶ Comenzar a leer</button><button class="btn" id="prev">◀</button><button class="btn" id="next" title="Avanzar palabra manualmente">▶ Palabra</button><button class="btn" id="reset">↺ Reiniciar</button><button class="btn" id="say" title="Escuchar cómo suena">🔊 Escuchar</button><label class="chk" style="margin:0 0 0 6px"><input type="checkbox" id="auto"> Pasar al siguiente automáticamente</label><label class="chk" style="margin:0 0 0 6px"><input type="checkbox" id="strict"> Modo estricto: solo avanza si reconoce la palabra</label></div>
+  <div class="sub" id="hd" style="text-align:center;margin-top:8px"></div><div class="msg" id="msg">Elige tu nota en el piano, permite el micrófono y comienza. Lee a tu ritmo, con pausas.</div>
+ </div>
+ <div class="card hid" id="sum"><h2>Resumen de tu práctica</h2><div id="sumb"></div><button class="btn" id="exp" style="margin-top:8px">⬇ Exportar sesión (CSV)</button><div class="sub" style="margin-top:10px">Contorno de tu tono (zona verde = tu rango, líneas = inicio de cada palabra)</div><canvas id="cv" width="640" height="150" style="width:100%;margin-top:6px"></canvas></div>
+ <div class="card"><h2>Mis textos</h2><div class="sub">Escribe tus propias palabras, frases o textos, uno por línea. Para definir tú las sílabas, sepáralas con guiones: ma-ña-na.</div><textarea id="mine" rows="5" placeholder="Hoy me escucho con calma.&#10;ma-ña-na"></textarea><div class="row" style="margin-top:10px"><button class="btn pri" id="mineSave">Guardar y practicar</button><button class="btn" id="mineClear">Borrar todo</button></div></div>
+ <div class="card care"><b>Cuida tu voz:</b> la nota es una guía, no una meta “correcta”: tú decides qué se siente tuyo. Haz pausas, toma agua, respira bajo y sin forzar. Si sientes tensión, ardor o dolor, detente y consúltalo con tu fonoaudiólogo/a. Esta herramienta acompaña el proceso, no reemplaza la terapia. El audio no se guarda. Con el motor “Navegador” el reconocimiento puede procesarse en servidores del proveedor; con “Whisper local” el audio no sale de tu equipo.</div>
+</div>
+<div class="col">
+ <div class="card"><h2>Tu tono en vivo</h2>
+  <div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="note" id="nn">—</div><div class="sub" id="nf">Sin voz detectada</div></div><div style="text-align:right"><div style="font-weight:700" id="ns">—</div><div class="sub">Nota guía: <span id="tn"></span></div></div></div>
+  <div class="meter"><div class="zone" id="zone"></div><div class="needle" id="needle"></div></div>
+  <div class="row sub" style="justify-content:space-between"><span>◀ más grave</span><span>más agudo ▶</span></div>
+  <div class="lvl"><i id="lv"></i><u id="gt"></u></div><div class="sub" style="margin-top:4px">Nivel de voz (la línea es tu umbral)</div>
+ </div>
+ <div class="card"><h2>Banda y piano de referencia</h2>
+  <div class="band"><div><label for="band">Banda de referencia</label><select id="band"><option value="fem">Feminización (aprox. 180–220 Hz)</option><option value="masc">Masculinización (aprox. 100–140 Hz)</option><option value="andro">Andrógina (aprox. 150–180 Hz)</option><option value="custom">Personalizada</option></select></div><div><label for="lo">Desde (Hz)</label><input type="number" id="lo" min="60" max="900" step="1"></div><div><label for="hi">Hasta (Hz)</label><input type="number" id="hi" min="60" max="1000" step="1"></div></div>
+  <div class="sub" style="margin:8px 0 12px">Son referencias aproximadas y editables: elige una o escribe tu propio rango. También puedes tocar el piano.</div>
+  <div class="piano" id="piano"></div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="play">🔔 Escuchar nota</button><button class="btn" id="hold">〰 Sostener guía</button></div>
+  <label>Rango permitido <span class="val" id="rv"></span></label><input type="range" id="range" min="1" max="6" step=".5" value="2">
+  <div class="sub">Semitonos arriba y abajo de la nota guía (zona verde).</div>
+ </div>
+ <div class="card"><h2>Micrófono</h2>
+  <button class="btn" id="perm" style="width:100%">Permitir micrófono</button>
+  <label for="dev">Dispositivo</label><select id="dev"><option value="">Predeterminado</option></select>
+  <label>Sensibilidad <span class="val" id="sv"></span></label><input type="range" id="sens" min="1" max="10" value="6">
+  <button class="btn" id="cal" style="width:100%;margin-top:12px">🎚 Calibrar (silencio + vocal “aaa”)</button>
+  <div class="msg" id="calm">La calibración mide el ruido de tu ambiente y tu tono cómodo.</div>
+  <button class="btn hid" id="useC" style="width:100%"></button>
+  <label>Ganancia de entrada <span class="val" id="gv">1×</span></label><input type="range" id="gain" min=".5" max="4" step=".1" value="1">
+  <label class="chk"><input type="checkbox" id="ns2"> Reducción de ruido del navegador</label><label class="chk"><input type="checkbox" id="adv"> Motor avanzado de voz: SwiftF0 + Silero VAD (~2,4 MB, queda guardado en el navegador)</label>
+  <label for="lang">Idioma de reconocimiento</label><select id="lang"><option value="es-CL">Español (Chile)</option><option value="es-AR">Español (Argentina)</option><option value="es-MX">Español (México)</option><option value="es-ES">Español (España)</option></select>
+  <label for="eng">Motor de reconocimiento</label><select id="eng"><option value="web">Navegador (rápido, requiere internet)</option><option value="whisper">Whisper local (preciso; el audio no sale de tu equipo)</option></select><select id="wm" style="margin-top:6px"><option value="onnx-community/whisper-base_timestamped">Whisper Base con tiempos por palabra (~75 MB, alinea frases)</option><option value="onnx-community/whisper-small">Whisper Small (~250 MB, el más preciso, más lento)</option><option value="onnx-community/whisper-base">Whisper Base (~75 MB, más preciso)</option><option value="onnx-community/whisper-tiny">Whisper Tiny (~40 MB, más rápido)</option></select>
+  <label class="chk"><input type="checkbox" id="loc"> Reconocer en el dispositivo (más rápido y privado)</label>
+  <div class="sub" id="mnote">Chrome y Edge recientes usan el micrófono elegido también para reconocer palabras; si tu navegador no lo permite, usa el predeterminado.</div>
+ </div>
+ <div class="card"><h2>Prueba previa de palabras y sílabas</h2>
+  <div class="sub">Di cada palabra y comprueba si se detectan sus sílabas y si el navegador la entiende. El sistema ajusta su sensibilidad con tus pruebas.</div>
+  <div class="chips" id="tw"></div><div class="note" id="twd" style="font-size:1.8rem;margin:8px 0"></div>
+  <canvas id="tc" width="400" height="80" style="width:100%;border-radius:10px;background:rgba(127,120,200,.12)"></canvas>
+  <button class="btn pri" id="tgo" style="width:100%;margin-top:10px">🎤 Probar palabra (3 s)</button><div class="msg" id="tm"></div>
+ </div>
+</div></div></div>
+<script src="js/app.js"></script>
+<script type="module" src="js/whisper.js"></script><script type="module" src="js/engine.js"></script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
+</body></html>

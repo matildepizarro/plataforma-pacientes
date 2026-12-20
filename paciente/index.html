@@ -273,13 +273,13 @@ button:focus-visible{outline:3px solid var(--accent-2); outline-offset:2px}
    CONFIGURACIÓN DE PACIENTES
    Para agregar un paciente nuevo, copia un bloque y cambia los datos.
    'modulos' define qué ejercicios ve cada paciente y en qué orden.
-   Módulos disponibles: respiracion, biofeedback (incluye Rango Tonal), sesion
+   Módulos disponibles: respiracion, biofeedback (incluye Rango Tonal), lectura, sesion
    NOTA: el login es del lado del navegador (sirve para organizar, no
    es seguridad real: cualquiera que lea el código ve las contraseñas).
    ===================================================================== */
 var PACIENTES = {
   'michel': { nombre: 'Michel', clave: '1234',
-              modulos: ['rutina', 'biofeedback', 'sesion'],
+              modulos: ['rutina', 'biofeedback', 'lectura', 'sesion'],
               // ejercicios del Biofeedback que NO se le muestran a este paciente
               ocultarBiofeedback: ['glideDown'] },
   'cari':   { nombre: 'Cari', clave: 'soul',
@@ -322,6 +322,8 @@ var MODULOS = {
   biofeedback: { ico:'📶', titulo:'Biofeedback y Rango Tonal',
     partes:[{ titulo:'Biofeedback en vivo', guia:'biofeedback', url:'../biofeedback-vocal/index.html?embed=1', biofeedback:true },
             { titulo:'Rango Tonal', guia:'rango',         url:'../rango-tonal-afirmativo/index.html?embed=1' }] },
+  lectura:     { ico:'📖', titulo:'Lectura afirmativa',
+    partes:[{ titulo:'Lectura afirmativa', guia:'lectura', url:'../lectura-afirmativa/index.html?embed=1' }] },
   sesion:      { ico:'💗', titulo:'Sesión diaria',
     partes:[{ titulo:'Sesión diaria', guia:'sesion', url:'../sesion-diaria/index.html?embed=1' }] }
 };
@@ -541,6 +543,26 @@ var MODULOS = {
         'Cuando el navegador pida el micrófono, toca “Permitir”.',
         'Si tu fonoaudióloga ya te indicó una banda, usa esa.',
         'Hazlo sin prisa y sin forzar: si algo molesta en la garganta, para y descansa.'
+      ]
+    },
+    lectura: {
+      ico:'📖', titulo:'Lectura afirmativa',
+      corto:'Lee en voz alta con una nota guía y mira cómo se mueve tu tono, palabra por palabra.',
+      lead:'Eliges una nota de referencia y un rango cómodo para ti, y lees palabras, frases o textos en voz alta. Cada sílaba queda marcada según si tu tono estuvo dentro de tu rango, más grave o más agudo.',
+      pasos:[
+        ['🎤','Permite el micrófono','Busca un lugar tranquilo. Toca “Permitir micrófono” (a la derecha o más abajo, según tu pantalla) y acepta cuando el navegador lo pida.'],
+        ['🎹','Elige tu nota guía','En “Banda y piano de referencia” toca una tecla del piano, o usa la banda que te indicó tu fonoaudióloga. “Escuchar nota” te la hace oír.'],
+        ['↔️','Define tu rango','Con el deslizador “Rango permitido” eliges cuántos semitonos arriba y abajo de la nota quedan dentro de la zona verde.'],
+        ['🎚️','Calibra (recomendado)','Toca “Calibrar”: primero guarda silencio y luego di “aaa”. Así la herramienta se ajusta a tu ambiente y a tu voz.'],
+        ['📖','Elige un nivel y comienza','Arriba están los niveles: 1 · Palabras, 2 · Frases, 3 · Frases con intención y 4 · Textos. Toca “▶ Comenzar a leer” y lee a tu ritmo, con pausas.'],
+        ['🔍','Mira tus sílabas','<b>Subrayado liso:</b> dentro de tu rango. <b>Punteado:</b> más grave. <b>Rayado:</b> más agudo. El cursor avanza solo mientras lees.'],
+        ['📊','Revisa tu resumen','Al terminar aparece tu resumen con el contorno de tu tono. Si tu fonoaudióloga lo pide, usa “Exportar sesión (CSV)”.']
+      ],
+      tips:[
+        'La nota es una guía, no una meta “correcta”: tú decides qué se siente tuyo.',
+        'Respira bajo, haz pausas y toma agua. Si sientes tensión, ardor o dolor, detente y avísale a tu fonoaudióloga.',
+        'Puedes escribir tus propios textos en “Mis textos”, uno por línea.',
+        'Los motores de reconocimiento y el “Motor avanzado” son opcionales; si no sabes qué elegir, déjalos como vienen.'
       ]
     },
     sesion: {
