@@ -419,12 +419,16 @@ html.cv-embed .stage-area{min-height:460px !important;}
     ],
     alonso: [
       {name:'1. Respiración sin sonido', inhale:5, hold:5, exhale:5, wait:5, cycles:5, desc:'Sin sonido · 5 repeticiones, descansa · haz 3 series'},
-      {name:'2. Exhalación con /z/ continuo', inhale:5, hold:5, exhale:5, wait:5, cycles:5, desc:'Exhala con /z/ continuo · 5 repeticiones, descansa · haz 3 series'},
-      {name:'3. Exhalación con /z/ entrecortado', inhale:5, hold:5, exhale:5, wait:5, cycles:5, desc:'Exhala con /z/ entrecortado · 5 repeticiones, descansa · haz 3 series'}
+      {name:'2. Exhalación con /z/ continuo', inhale:5, hold:5, exhale:5, wait:5, cycles:5, desc:'Exhala con /z/ continuo · 5 repeticiones, descansa · haz 3 series'}
+    ],
+    diana: [
+      {name:'1. Respiración sin sonido', inhale:5, hold:5, exhale:5, wait:5, cycles:5, desc:'Sin sonido · 5 repeticiones, descansa · haz 3 series'},
+      {name:'2. Exhalación con /z/ continuo', inhale:5, hold:5, exhale:5, wait:5, cycles:5, desc:'Exhala con /z/ continuo · 5 repeticiones, descansa · haz 3 series'}
     ]
   };
   const PACK = (function(){ try{ const m=/[?&]pack=([a-z0-9_-]+)/i.exec(location.search); return m && PACKS[m[1].toLowerCase()] ? m[1].toLowerCase() : ''; }catch(e){ return ''; } })();
-  const PRESETS_KEY = PACK ? 'rf_presets_'+PACK : 'rf_presets';
+  /* alonso: v2 para no arrastrar la lista antigua (3 ejercicios) guardada en su navegador */
+  const PRESETS_KEY = PACK ? 'rf_presets_'+PACK+(PACK==='alonso'?'_v2':'') : 'rf_presets';
   const startPresets = () => (PACK ? PACKS[PACK] : basePresets).slice().map(p=>Object.assign({},p));
   let presets = [];
   let current = null;
